@@ -1,0 +1,54 @@
+{
+  "name": "nodejs-global-error-handler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A global error handler for Node.js, on Express and Fastify. Companion code for a post on poschuler.com.",
+  "keywords": [
+    "error-handling",
+    "express",
+    "fastify",
+    "nodejs",
+    "problem-details",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "poschuler",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck",
+    "start:express": "tsx src/express/server.ts",
+    "start:fastify": "tsx src/fastify/server.ts",
+    "demo": "tsx src/demo.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "fastify": "^5.12.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tsconfig/node24": "^24.0.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.2",
+    "oxfmt": "^0.75.0",
+    "oxlint": "^1.90.0",
+    "oxlint-tsgolint": "^7.0.2005",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.16.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.16.1"
+}
