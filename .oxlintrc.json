@@ -33,7 +33,7 @@
   "overrides": [
     {
       "files": [
-        "src/shared/log.ts",
+        "src/http/log-error.ts",
         "src/express/server.ts",
         "src/fastify/server.ts",
         "src/demo.ts"

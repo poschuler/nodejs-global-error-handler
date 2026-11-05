@@ -1,0 +1,52 @@
+# Fastify. Start it first: pnpm start:fastify
+# Send the requests in order: the data lives in memory, so restart to reset it.
+
+@baseUrl = http://localhost:3002
+
+### 201: registers the user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{"email":"ana@example.com","name":"Ana"}
+
+### 409 User.emailTaken: the email is normalized before the check
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{"email":"ANA@example.com","name":"Ana"}
+
+### 200: reads the user back
+GET {{baseUrl}}/users/1
+
+### 404 User.notFound
+GET {{baseUrl}}/users/999
+
+### 400 Http.malformedJson
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{"email":
+
+### 422 Validation.invalidBody: the name is missing
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{"email":"ben@example.com"}
+
+### 422 User.invalidName
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{"email":"ben@example.com","name":"   "}
+
+### 422 User.invalidEmail
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{"email":"nope","name":"Ben"}
+
+### 500 Http.unexpected: the stack goes to the server log, not to the response
+GET {{baseUrl}}/boom
+
+### 404 Http.routeNotFound
+GET {{baseUrl}}/nope
