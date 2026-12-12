@@ -2,7 +2,7 @@
   "name": "nodejs-global-error-handler",
   "version": "1.0.0",
   "private": true,
-  "description": "A global error handler for Node.js, on Express and Fastify. Companion code for a post on poschuler.com.",
+  "description": "A global error handler for Node.js, on Express and Fastify. Companion code for the article: https://poschuler.com/blog/implementing-a-global-error-handler-in-nodejs",
   "keywords": [
     "error-handling",
     "express",
