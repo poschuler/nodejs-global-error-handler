@@ -1,7 +1,9 @@
 # Node.js Global Error Handler
 
-Companion code for a post on [poschuler.com](https://poschuler.com). One small API, the same
-routes on **Express 5** and on **Fastify**, shows what a global error handler is and how it works.
+Companion code for the post
+[Implementing a global error handler in Node.js](https://poschuler.com/blog/implementing-a-global-error-handler-in-nodejs)
+on poschuler.com. One small API, the same routes on **Express 5** and on **Fastify**, shows what
+a global error handler is and how it works.
 
 ## The Idea
 
